@@ -5,7 +5,7 @@
 | KDE Plasma 6 | Plasma 5 is not supported by this project. |
 | Qt 6 | Required for the QML plugin. |
 | Vulkan 1.1+ | Used by the Scene renderer. |
-| C++20 (GCC 10+) | Only relevant if you build from source. |
+| C++20 compiler | Only if you build from source; the project builds with Clang. |
 | Vulkan driver installed | AMD users: use RADV. See the [Arch Wiki Vulkan page](https://wiki.archlinux.org/title/Vulkan#Installation). |
 
 A working Steam install with **Wallpaper Engine** is required for Scene and Web wallpapers, since those formats use Wallpaper Engine's own assets.

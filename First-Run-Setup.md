@@ -3,7 +3,7 @@
 After install + Plasma restart:
 
 1. **Right-click the desktop → Configure Desktop and Wallpaper…**
-2. In the **Wallpaper Type** dropdown choose **Wallpaper Engine**.
+2. In the **Wallpaper Type** dropdown choose **Wallpaper Engine for KDE**.
 3. Open the **Wallpapers** tab inside the plugin's pane.
 4. **Set the *steamlibrary* path** — the folder that contains the `steamapps/` directory. On a default Steam install:
 

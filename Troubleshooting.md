@@ -10,8 +10,8 @@ Symptom → fix recipes. For broader background see **[Known Issues](Known-Issue
   ```
 - Check that the QML plugin is on disk:
   ```bash
-  ls /usr/share/plasma/wallpapers/com.github.catsout.wallpaperEngineKde/ \
-     ~/.local/share/plasma/wallpapers/com.github.catsout.wallpaperEngineKde/ 2>/dev/null
+  ls /usr/share/plasma/wallpapers/com.github.captsilver.wallpaperEngineKde/ \
+     ~/.local/share/plasma/wallpapers/com.github.captsilver.wallpaperEngineKde/ 2>/dev/null
   ```
   At least one of those should exist.
 

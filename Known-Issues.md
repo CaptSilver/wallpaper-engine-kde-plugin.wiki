@@ -31,6 +31,6 @@ Long-press on the desktop to bring up Plasma's edit overlay does not work while 
 
 When the screen is locked, KDE uses its own greeter renderer that doesn't load this plugin. Your lock screen will show a static image (set in **System Settings → Colours & Themes → Login Screen / Lock Screen**), not the live wallpaper.
 
-## Web wallpapers with heavy WebGL
+## Web wallpapers
 
-The plugin's web view supports basic web APIs, but WebGL may not work properly. Workshop wallpapers that depend on it (custom shaders rendered through WebGL canvases, three.js scenes) often render as a black screen or with glitches. Prefer the Scene or Video version if the author published one.
+The web view is QtWebEngine (Chromium), so HTML/CSS/JS and WebGL work as you'd expect. If a particular Web wallpaper misbehaves it's usually a very new or unusual browser feature, not WebGL as a whole.

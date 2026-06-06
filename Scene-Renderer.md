@@ -208,7 +208,7 @@ The renderer implements most of Wallpaper Engine's authoring-time JavaScript API
 - ✅ `engine.colorScheme` — `Vec3` from the `schemecolor` user property
 - ✅ `engine.openUserShortcut(name)` — dispatched to MPRIS and to in-scene `scene.on('userShortcut', …)` listeners
 - ✅ `getEffect(name).visible` runtime per-effect toggle (dirty-tracked)
-- ✅ `scene.on(event, fn)` / `scene.off(event[, fn])` — in-scene event bus (10 fixed event points + `userShortcut`)
+- ✅ `scene.on(event, fn)` / `scene.off(event[, fn])` — in-scene event bus covering the lifecycle, media, and `userShortcut` events
 
 ### Video texture
 
@@ -227,13 +227,13 @@ The renderer implements most of Wallpaper Engine's authoring-time JavaScript API
 
 ## Timeline Animations
 
-Not yet implemented. Many wallpapers use SceneScript instead, so the gap mostly affects authored-without-script scenes.
+Partly there. The renderer reads the keyframe tracks Wallpaper Engine stores on a layer's properties and plays them back every frame, so a scene that animates `alpha`, `origin`, `scale`, or `angles` with no script at all will still move. Loop, Mirror, and Single play modes all work, as do the `relative` flag (keyframe values are deltas off the layer's base value) and `wraploop` (the cycle interpolates back to the first keyframe instead of snapping).
 
-- ❌ Keyframe system with bezier curve interpolation
-- ❌ Animation modes: Loop, Mirror, Single
-- ❌ Animatable properties: origin, angles, scale, color, alpha, etc.
-- ❌ Auto-keyframing
-- ❌ SceneScript animation events
+Still missing:
+
+- ❌ Bezier / Hermite easing — interpolation between keyframes is linear only, so eased motion looks a little stiff.
+- ❌ Color and other non-transform property tracks.
+- ❌ Auto-keyframing and script-fired animation events.
 
 ---
 
@@ -264,6 +264,7 @@ What it would take to finish each unchecked item above, roughly ordered by scope
 - **Puppet: 3D perspective extrusion** — synthesize Z + normals on a 2D puppet so it picks up lighting and parallax.
 - **Puppet: texture channel animations** — per-bone texcoord offsets, separate from skin matrices.
 - **Interactive puppet warps (SceneScript-triggered)** — expose Puppet bone manipulation through a `thisLayer.getPuppet()` JS proxy.
+- **Timeline easing & extra tracks** — keyframe playback already landed (linear interpolation, loop/mirror/single, parsed in `WPSceneParser` and run through the dirty-update queue). What's left is bezier/Hermite easing so motion isn't dead-linear, color and other non-transform tracks, and the editor's auto-keyframing plus script-fired animation events.
 
 ### Large
 
@@ -271,7 +272,6 @@ What it would take to finish each unchecked item above, roughly ordered by scope
 - **Volumetric lighting** — ray-march from camera through participating media; pairs naturally with shadow mapping.
 - **Advanced Fluid Simulation effect** — the renderer has no compute pipeline today. Would need `VkComputePipeline` plumbing, pressure/velocity field textures, and a Navier-Stokes solver split across passes.
 - **Puppet: inverse kinematics** — FABRIK/CCD per chain. Limited value until interactive puppet warps land.
-- **Timeline animations (entire section)** — Wallpaper Engine's authoring-time keyframe system. Requires extracting the timeline JSON in `WPSceneParser`, per-property bezier/Hermite interpolation, loop/mirror/single state machines, and integration with the existing dirty-update queues. Largest single missing system — comparable in scope to SceneScript itself.
 
 ---
 

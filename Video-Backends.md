@@ -2,10 +2,10 @@
 
 For video wallpapers the plugin offers two engines.
 
-| Backend | When to use | Trade-offs |
+| Backend | When to use | Notes |
 |---|---|---|
-| **QtMultimedia** (default) | Works out of the box; uses GStreamer under the hood. | GStreamer codec packages must be installed — `gst-libav` (Arch) or `gstreamer1-libav` (Fedora) covers most formats. |
-| **MPV** | Best playback fidelity, hardware decoding. | Requires the MPV-enabled build of the plugin (the source builds in [Installation](Installation) already include it on both Arch and Fedora). |
+| **MPV** (default) | Almost always the one you want: hardware decoding, more container formats, and it backs the scene renderer's video-texture path. | Needs an MPV-enabled build, which every package and source build in [Installation](Installation) already is. If libmpv isn't present at runtime, the plugin falls back to QtMultimedia on its own. |
+| **QtMultimedia** | Fallback for when MPV gives you trouble. | Runs on GStreamer, so install the codec packages: `gst-libav` on Arch, `gstreamer1-libav` on Fedora. Slower and pickier about formats. |
 
 Switch backends in the plugin's General/Settings tab.
 
@@ -18,4 +18,4 @@ Switch backends in the plugin's General/Settings tab.
 
 ## Why two backends?
 
-QtMultimedia is universally available — every Qt6 install has it — so it makes a safe default. MPV is faster, supports more containers, and integrates with the scene renderer's video-texture pipeline (used by some Scene wallpapers that embed a video as a layer; see [Scene Renderer → SceneScript IVideoTexture](Scene-Renderer#scenescript-video-texture)).
+MPV is faster, handles more containers, and feeds the scene renderer's video-texture pipeline that some Scene wallpapers use to embed a video as a layer (see [Scene Renderer → IVideoTexture](Scene-Renderer#scenescript-video-texture)). QtMultimedia stays around as a fallback that needs no special build, for the rare time MPV won't cooperate.

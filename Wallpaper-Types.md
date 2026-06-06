@@ -10,7 +10,7 @@ See **[Scene Renderer](Scene-Renderer)** for a full per-feature support matrix (
 
 ## Web
 
-Basic web APIs supported. WebGL **may not work properly**. If a wallpaper relies heavily on WebGL or modern browser features, expect glitches or a black screen — fall back to a Scene or Video wallpaper for those cases.
+These render through QtWebEngine, which is Chromium underneath, so HTML, CSS, JS, and WebGL behave the way they would in a browser. In practice most Web wallpapers just work. Something built against a very new or unusual browser API might misbehave, but WebGL itself is fine.
 
 ## Video
 

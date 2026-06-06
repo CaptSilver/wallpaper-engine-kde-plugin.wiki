@@ -50,10 +50,12 @@ sudo dnf swap -y ffmpeg-free ffmpeg --allowerasing
 sudo dnf install -y ffmpeg-devel --allowerasing
 
 # Plugin build dependencies
-sudo dnf install vulkan-headers plasma-workspace-devel kf6-plasma-devel \
-    kf6-kcoreaddons-devel kf6-kpackage-devel gstreamer1-libav \
-    lz4-devel mpv-libs-devel qt6-qtbase-private-devel libplasma-devel \
-    qt6-qtwebchannel-devel qt6-qtwebsockets-devel cmake extra-cmake-modules
+sudo dnf install cmake extra-cmake-modules clang vulkan-headers \
+    plasma-workspace-devel libplasma-devel kf6-plasma-devel kf6-kcoreaddons-devel \
+    kf6-kpackage-devel kf6-kconfig-devel kf6-knotifications-devel kf6-kcrash-devel \
+    kf6-kglobalaccel-devel kf6-ki18n-devel qt6-qtbase-devel qt6-qtbase-private-devel \
+    qt6-qtdeclarative-devel qt6-qtwebchannel-devel freetype-devel pulseaudio-libs-devel \
+    mpv-libs-devel lz4-devel gstreamer1-libav
 ```
 
 Then continue with the [generic build steps](#generic-build-from-source).
@@ -67,8 +69,10 @@ Then continue with the [generic build steps](#generic-build-from-source).
 **Arch build dependencies:**
 
 ```bash
-sudo pacman -S extra-cmake-modules plasma-framework gst-libav ninja \
-base-devel mpv qt6-declarative qt6-websockets qt6-webchannel vulkan-headers cmake lz4
+sudo pacman -S --needed base-devel clang llvm cmake ninja extra-cmake-modules \
+    vulkan-headers vulkan-icd-loader plasma-workspace libplasma kconfig kcoreaddons \
+    kpackage knotifications kcrash kglobalaccel ki18n kxmlgui qt6-base qt6-declarative \
+    qt6-webchannel qt6-webengine mpv lz4 freetype2 libpulse gst-libav
 ```
 
 **Build and install:**
@@ -92,7 +96,7 @@ sudo cmake --install build
 systemctl --user restart plasma-plasmashell.service
 ```
 
-> 💡 To install for the current user only, skip `sudo cmake --install` and instead copy the QML plugin into `~/.local/share/plasma/wallpapers/com.github.catsout.wallpaperEngineKde/` — see the RPM section for the exact copy command.
+> 💡 To install for the current user only, skip `sudo cmake --install` and instead copy the QML plugin into `~/.local/share/plasma/wallpapers/com.github.captsilver.wallpaperEngineKde/` — see the RPM section for the exact copy command.
 
 ---
 
@@ -111,8 +115,8 @@ sudo dnf builddep ./rpm/wek.spec
 git submodule update --init --force --recursive
 
 # Copy QML plugin files (required at runtime)
-mkdir -p ~/.local/share/plasma/wallpapers/com.github.catsout.wallpaperEngineKde/
-cp -R ./plugin/* ~/.local/share/plasma/wallpapers/com.github.catsout.wallpaperEngineKde/
+mkdir -p ~/.local/share/plasma/wallpapers/com.github.captsilver.wallpaperEngineKde/
+cp -R ./plugin/* ~/.local/share/plasma/wallpapers/com.github.captsilver.wallpaperEngineKde/
 
 # Use tmpfs for the build dir (much faster than disk)
 sudo mount -t tmpfs tmpfs ~/rpmbuild/BUILD
@@ -120,7 +124,6 @@ sudo mount -t tmpfs tmpfs ~/rpmbuild/BUILD
 # Build the RPM
 rpmbuild --define="commit $(git rev-parse HEAD)" \
     --define="reporoot $(pwd)" \
-    --define="glslang_ver 11.8.0" \
     --undefine=_disable_source_fetch \
     -ba ./rpm/wek.spec
 

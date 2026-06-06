@@ -29,7 +29,7 @@ systemctl reboot
 2. Unregister the Plasma wallpaper package:
 
    ```bash
-   kpackagetool6 -t Plasma/Wallpaper -r com.github.catsout.wallpaperEngineKde
+   kpackagetool6 -t Plasma/Wallpaper -r com.github.captsilver.wallpaperEngineKde
    ```
 
 3. Restart Plasma:
@@ -43,7 +43,7 @@ systemctl reboot
 If you also want to clear per-wallpaper settings (the JSON files the plugin writes for each wallpaper's properties):
 
 ```bash
-rm -rf ~/.local/share/plasma/wallpapers/com.github.catsout.wallpaperEngineKde/
+rm -rf ~/.local/share/plasma/wallpapers/com.github.captsilver.wallpaperEngineKde/
 # and any plugin-specific config in:
 ls ~/.config | grep -i wallpaper
 ```
