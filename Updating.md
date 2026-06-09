@@ -30,6 +30,6 @@ Rebuild the RPM as in [Installation → Building an RPM](Installation#building-a
 sudo dnf upgrade ~/rpmbuild/RPMS/x86_64/wallpaper-engine-kde-plugin-qt6-*.rpm
 
 # rpm-ostree (Bazzite, Silverblue, Kinoite)
-rpm-ostree upgrade
+rpm-ostree install --uninstall=wallpaper-engine-kde-plugin-qt6 ~/rpmbuild/RPMS/x86_64/wallpaper-engine-kde-plugin-qt6-*.rpm
 systemctl reboot
 ```
