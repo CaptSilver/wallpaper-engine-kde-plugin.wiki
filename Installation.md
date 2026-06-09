@@ -35,6 +35,16 @@ Then continue to **[First-Run Setup](First-Run-Setup)**.
 
 ---
 
+## Arch - build from source
+
+```bash
+sudo pacman -S --needed base-devel clang llvm cmake ninja extra-cmake-modules \
+    vulkan-headers vulkan-icd-loader plasma-workspace libplasma kconfig kcoreaddons \
+    kpackage knotifications kcrash kglobalaccel ki18n kxmlgui qt6-base qt6-declarative \
+    qt6-webchannel qt6-webengine mpv lz4 freetype2 libpulse gst-libav
+```
+
+
 ## Fedora — build from source
 
 Fedora needs RPM Fusion enabled and the bundled `ffmpeg-free` swapped for full `ffmpeg` first.
@@ -65,15 +75,6 @@ Then continue with the [generic build steps](#generic-build-from-source).
 ---
 
 ## Generic build from source
-
-**Arch build dependencies:**
-
-```bash
-sudo pacman -S --needed base-devel clang llvm cmake ninja extra-cmake-modules \
-    vulkan-headers vulkan-icd-loader plasma-workspace libplasma kconfig kcoreaddons \
-    kpackage knotifications kcrash kglobalaccel ki18n kxmlgui qt6-base qt6-declarative \
-    qt6-webchannel qt6-webengine mpv lz4 freetype2 libpulse gst-libav
-```
 
 **Build and install:**
 
@@ -113,10 +114,6 @@ sudo dnf builddep ./rpm/wek.spec
 
 # Initialise submodules
 git submodule update --init --force --recursive
-
-# Copy QML plugin files (required at runtime)
-mkdir -p ~/.local/share/plasma/wallpapers/com.github.captsilver.wallpaperEngineKde/
-cp -R ./plugin/* ~/.local/share/plasma/wallpapers/com.github.captsilver.wallpaperEngineKde/
 
 # Use tmpfs for the build dir (much faster than disk)
 sudo mount -t tmpfs tmpfs ~/rpmbuild/BUILD
