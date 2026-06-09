@@ -44,6 +44,8 @@ sudo pacman -S --needed base-devel clang llvm cmake ninja extra-cmake-modules \
     qt6-webchannel qt6-webengine mpv lz4 freetype2 libpulse gst-libav
 ```
 
+Then continue with the [generic build steps](#generic-build-from-source).
+
 
 ## Fedora — build from source
 
