@@ -6,16 +6,21 @@
 yay -R wallpaper-engine-kde-plugin-new-fork
 ```
 
-## RPM
+## COPR / RPM
 
 ```bash
 # Standard Fedora
 sudo dnf remove wallpaper-engine-kde-plugin-qt6
+sudo dnf copr remove captsilver666/wallpaper-engine-kde-plugin
+systemctl --user restart plasma-plasmashell.service
 
 # rpm-ostree (Bazzite, Silverblue, Kinoite)
-rpm-ostree uninstall wallpaper-engine-kde-plugin-qt6
+sudo rpm-ostree uninstall wallpaper-engine-kde-plugin-qt6
+sudo dnf5 copr remove captsilver666/wallpaper-engine-kde-plugin
 systemctl reboot
 ```
+
+The `copr remove` lines delete the repo file so the package manager stops checking it. Skip them if you installed a self-built RPM and never enabled the COPR.
 
 ## From source
 

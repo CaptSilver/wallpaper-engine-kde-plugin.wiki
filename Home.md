@@ -6,7 +6,7 @@ Originally derived from `catsout/wallpaper-engine-kde-plugin`, now maintained as
 
 ## Getting started
 
-1. **[Installation](Installation)** — AUR, Fedora, generic source build, RPM for Bazzite/rpm-ostree.
+1. **[Installation](Installation)** — AUR, COPR for Fedora/Bazzite/rpm-ostree, `.deb` for Ubuntu/Debian, or build from source.
 2. **[First-Run Setup](First-Run-Setup)** — point the plugin at your Steam library.
 3. **[Usage](Usage)** — day-to-day, per-screen wallpapers, per-wallpaper properties.
 

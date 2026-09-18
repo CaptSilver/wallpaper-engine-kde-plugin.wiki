@@ -22,7 +22,7 @@ Yes. Plasma 6's wallpaper subsystem runs the same on X11 and Wayland.
 The plugin asks for the *steamlibrary*. Whichever drive's library contains `steamapps/common/wallpaper_engine/`, point at that drive's library root (the folder that contains `steamapps/`).
 
 **Q: Will it survive a Plasma upgrade?**
-Usually yes. On rpm-ostree systems specifically, **install via RPM** — that's the whole reason the project ships an RPM spec. Hand-copied files in `/usr/share/...` are wiped by ostree updates; layered packages aren't.
+Usually yes. On rpm-ostree systems specifically, **install from the [COPR](Installation#fedora--bazzite--rpm-ostree-copr)** so the plugin is a layered package. Hand-copied files in `/usr/share/...` are wiped by ostree updates; layered packages aren't, and one layered by name is picked up by `rpm-ostree upgrade`.
 
 **Q: Why is the renderer in a separate repo?**
 `wallpaper-scene-renderer` is meant to be reusable — it's a pure Vulkan renderer for Wallpaper Engine's asset formats and can in principle be embedded in other shells / standalone viewers. The KDE plugin pulls it in as a Git submodule and wires it to Plasma's wallpaper API.
